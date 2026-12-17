@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09 — Cinematic Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1b1c19;--ink2:#242620;--paper:#f7f5f0;--stone:#eae7df;
+  --champagne:#cdb68a;--champagne-hi:#ecd9ae;--champagne-deep:#7d6640;
+  --muted:#5f5f57;--rule:rgba(27,28,25,.12);--rule-d:rgba(236,235,229,.15);
+  --f-display:"Bodoni Moda",Didot,Georgia,serif;--f-body:"Hanken Grotesk",system-ui,sans-serif;--f-mono:"IBM Plex Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ---------- masthead ---------- */
+.top{position:absolute;inset:0 0 auto 0;z-index:20;padding:18px clamp(18px,4.4vw,64px);color:#f3f2ed}
+.top .row{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.title{font-family:var(--f-display);font-size:22px;letter-spacing:.02em}
+.title span{display:block;font-family:var(--f-mono);font-size:8.5px;letter-spacing:.3em;color:var(--champagne-hi);margin-top:3px}
+.top ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;align-items:center}
+.top li a{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;transition:.3s}
+.top li a:hover{opacity:1}
+.book{padding:10px 20px;border-radius:100px;background:linear-gradient(100deg,var(--champagne-deep),var(--champagne-hi));
+  color:#1a1710;font-weight:600;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:1;
+  box-shadow:0 10px 26px -12px rgba(205,182,138,.7);transition:.4s cubic-bezier(.2,.7,.1,1)}
+.book:hover{transform:translateY(-2px)}
+@media(max-width:900px){.top ul li:not(.keep){display:none}}
+
+/* ---------- cinematic hero but shorter ---------- */
+.hero{position:relative;min-height:82svh;display:grid;align-items:end;overflow:hidden;background:var(--ink)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ken 36s ease-in-out infinite alternate}
+@keyframes ken{from{transform:scale(1.03)}to{transform:scale(1.11) translate(-1.2%,-.8%)}}
+@media(prefers-reduced-motion:reduce){.hero img{animation:none}}
+.hero::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(18,19,17,.62) 0%,rgba(18,19,17,.16) 30%,rgba(18,19,17,.66) 62%,rgba(18,19,17,.96) 100%)}
+.hero-in{position:relative;z-index:2;width:100%;padding:0 clamp(18px,4.4vw,64px) clamp(30px,4.4vw,58px)}
+.eyebrow{font-family:var(--f-mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--champagne-hi);
+  display:block;margin-bottom:20px}
+h1{font-family:var(--f-display);font-weight:500;font-size:clamp(36px,5.2vw,70px);line-height:1.01;letter-spacing:-.025em;
+  margin:0;max-width:17ch;color:#f7f6f1;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+h1 em{font-style:italic;color:var(--champagne-hi)}
+.hero-in .sub{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;
+  margin-top:24px;padding-top:20px;border-top:1px solid rgba(236,235,229,.22)}
+.hero-in .sub p{margin:0;max-width:46ch;color:rgba(240,239,234,.85);font-size:15.5px;line-height:1.64;text-shadow:0 1px 14px rgba(0,0,0,.5)}
+.cta{display:inline-flex;align-items:center;gap:11px;padding:15px 28px;border-radius:100px;
+  background:linear-gradient(100deg,var(--champagne-deep),var(--champagne-hi));color:#1a1710;font-weight:600;
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;
+  box-shadow:0 16px 36px -16px rgba(205,182,138,.75);transition:.45s cubic-bezier(.2,.7,.1,1)}
+.cta:hover{transform:translateY(-3px)}
+.cta i{font-style:normal;transition:transform .4s}
+.cta:hover i{transform:translateX(5px)}
+
+/* ---------- facts: magazine strip ---------- */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1.5px solid var(--ink);background:var(--stone)}
+.facts div{padding:clamp(20px,2.6vw,32px) clamp(18px,4.4vw,64px);border-right:1px solid var(--rule)}
+.facts div:last-child{border-right:0}
+.facts b{font-family:var(--f-display);font-size:clamp(24px,2.6vw,36px);font-weight:500;display:block;line-height:1;color:var(--champagne-deep)}
+.facts span{display:block;margin-top:9px;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:760px){.facts{grid-template-columns:1fr}.facts div{border-right:0;border-bottom:1px solid var(--rule)}}
+
+/* ---------- magazine features, light ---------- */
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(18px,4.4vw,64px)}
+.masthead{display:flex;justify-content:space-between;align-items:baseline;gap:22px;flex-wrap:wrap;
+  padding-top:clamp(48px,6vw,92px);padding-bottom:16px;border-bottom:1.5px solid var(--ink);margin-bottom:clamp(22px,3vw,40px)}
+.kicker{font-family:var(--f-mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--champagne-deep)}
+h2{font-family:var(--f-display);font-weight:500;font-size:clamp(28px,3.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;max-width:21ch}
+h2 em{font-style:italic}
+.feature{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(22px,3.6vw,56px);align-items:center;
+  padding-block:clamp(34px,4.6vw,70px);border-bottom:1px solid var(--rule)}
+.feature:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.feature:nth-of-type(even) .f-art{order:2}
+.f-art img{width:100%;object-fit:cover;border-radius:4px;box-shadow:0 28px 58px -40px rgba(27,28,25,.5)}
+.f-art.tall img{aspect-ratio:4/5}
+.f-art.wide img{aspect-ratio:4/3}
+.f-copy .num{font-family:var(--f-mono);font-size:10px;letter-spacing:.26em;color:var(--champagne-deep);display:block;margin-bottom:13px}
+.f-copy h3{font-family:var(--f-display);font-weight:500;font-size:clamp(23px,2.6vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0}
+.f-copy h3 em{font-style:italic}
+.f-copy p{color:var(--muted);font-size:15px;line-height:1.7;margin:15px 0 0;max-width:44ch}
+.f-copy ul{list-style:none;padding:0;margin:19px 0 0;display:grid;gap:8px}
+.f-copy li{position:relative;padding-left:18px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:#43443d}
+.f-copy li::before{content:"—";position:absolute;left:0;color:var(--champagne-deep)}
+@media(max-width:900px){.feature,.feature:nth-of-type(even){grid-template-columns:1fr}
+  .feature:nth-of-type(even) .f-art{order:0}}
+
+/* ---------- dark band with a glow, once ---------- */
+.dark{position:relative;background:var(--ink);color:#f2f1eb;margin-top:clamp(48px,6vw,92px);overflow:hidden}
+.dark::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(700px 440px at 12% 4%, rgba(205,182,138,.20), transparent 68%),
+  radial-gradient(560px 400px at 90% 96%, rgba(125,102,64,.20), transparent 70%)}
+.dark .wrap{position:relative;padding-block:clamp(48px,6vw,96px)}
+.dark h2{color:#f7f6f1}.dark h2 em{color:var(--champagne-hi)}.dark .kicker{color:var(--champagne)}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule-d);margin-top:30px}
+.door{background:var(--ink);padding:clamp(22px,2.6vw,38px);transition:background .45s}
+.door:hover{background:var(--ink2)}
+.door b{font-family:var(--f-mono);font-size:10px;letter-spacing:.24em;color:var(--champagne);display:block;margin-bottom:14px}
+.door h3{font-family:var(--f-display);font-size:clamp(19px,1.8vw,24px);font-weight:500;margin:0 0 10px;color:#f7f6f1}
+.door p{margin:0;color:rgba(240,239,234,.66);font-size:14px;line-height:1.62}
+@media(max-width:860px){.doors{grid-template-columns:1fr}}
+
+/* ---------- pull quote ---------- */
+.pull{background:var(--stone);text-align:center}
+.pull .wrap{padding-block:clamp(48px,6vw,90px);max-width:940px}
+.pull p{font-family:var(--f-display);font-size:clamp(21px,2.5vw,34px);line-height:1.4;font-weight:300;font-style:italic;
+  margin:0;color:var(--ink2)}
+.pull span{display:block;margin-top:20px;font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--champagne-deep)}
+
+footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:30px clamp(18px,4.4vw,64px);
+  border-top:1.5px solid var(--ink);font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="row">
+    <div class="title">M.A. Construction<span>INVESTOR-SPECIALISED · AUSTIN &amp; CENTRAL TEXAS</span></div>
+    <ul>
+      <li><a href="#">Work</a></li><li><a href="#">Who we serve</a></li><li><a href="#">Process</a></li>
+      <li class="keep"><a class="book" href="#">Book a free walk</a></li>
+    </ul>
+  </div>
+</div>
+
+<header class="hero">
+  <img src="https://mason908493.github.io/ma-construction-v2/photos/chisos-after-01.jpg" alt="">
+  <div class="hero-in">
+    <span class="eyebrow">Cedar Park, Texas</span>
+    <h1>Rehabs built on <em>investor time.</em></h1>
+    <div class="sub">
+      <p>A free property walk before you buy, a line-by-line fixed-price estimate within 12 hours, and a full rehab finished in three to five weeks.</p>
+      <a class="cta" href="#">Book a free walk <i>→</i></a>
+    </div>
+  </div>
+</header>
+
+<section class="facts">
+  <div><b>12 hrs</b><span>Estimate after the walk</span></div>
+  <div><b>3–5 wks</b><span>Full rehab, top to bottom</span></div>
+  <div><b>$0</b><span>Property walks, any number</span></div>
+</section>
+
+<main class="wrap">
+  <div class="masthead"><span class="kicker">Selected work</span><span class="kicker">Austin · Cedar Park · Kyle</span></div>
+
+  <article class="feature">
+    <div class="f-art tall"><img src="https://mason908493.github.io/ma-construction-v2/photos/trianon-after-01.jpg" alt=""></div>
+    <div class="f-copy">
+      <span class="num">01 — Interior</span>
+      <h3>The Trianon Project, <em>North Austin.</em></h3>
+      <p>An open-plan living and kitchen remodel — new cabinetry, counters and appliances, plank flooring throughout, and a reclaimed-beam fireplace detail.</p>
+      <ul><li>Kitchen &amp; appliances</li><li>LVP throughout</li><li>Recessed lighting</li></ul>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="f-art wide"><img src="https://mason908493.github.io/ma-construction-v2/photos/chisos-after-02.jpg" alt=""></div>
+    <div class="f-copy">
+      <span class="num">02 — Exterior</span>
+      <h3>Curbside is <em>the first impression.</em></h3>
+      <p>Roof and windows replaced, repainted inside and out, the drive rebuilt, the fence replaced, and the yard brought back with new sod.</p>
+      <ul><li>Roof &amp; windows</li><li>Exterior paint</li><li>Driveway &amp; yard</li></ul>
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="f-art tall"><img src="https://mason908493.github.io/ma-construction-v2/photos/chaco-after-04.jpg" alt=""></div>
+    <div class="f-copy">
+      <span class="num">03 — Interiors</span>
+      <h3>The Chaco Project, <em>Cedar Park.</em></h3>
+      <p>A full bathroom rebuild finished for the market — marble-look porcelain surround with a recessed niche, new tub, vanity with quartz top.</p>
+      <ul><li>Tile surround</li><li>Tub &amp; fixtures</li><li>Vanity &amp; counter</li></ul>
+    </div>
+  </article>
+</main>
+
+<section class="dark">
+  <div class="wrap">
+    <span class="kicker">Who we work with</span>
+    <h2 style="margin-top:12px">Three kinds of client. <em>One standard.</em></h2>
+    <div class="doors">
+      <div class="door"><b>01</b><h3>Investors &amp; funds</h3><p>Fix-and-flip, rentals, DSCR refis and portfolio rehabs — walks, estimates and draws built around your closing.</p></div>
+      <div class="door"><b>02</b><h3>Builders, GCs &amp; managers</h3><p>Specialty trade and subcontract work, plus turnovers and make-readies turned fast.</p></div>
+      <div class="door"><b>03</b><h3>Homeowners</h3><p>A limited number of remodels each quarter, usually by referral.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pull">
+  <div class="wrap">
+    <p>&ldquo;I started out flipping houses. We built a remodeling company around what investors actually need — a walk before you buy, a real number within hours, and a house finished on time.&rdquo;</p>
+    <span>Mason Aaron · Founder</span>
+  </div>
+</section>
+
+<footer><span>M.A. Construction Services · Cedar Park, TX</span><span>(512) 763-2391</span></footer>
+
+</body>
+</html>
