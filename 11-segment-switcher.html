@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11 — Segment switcher (homepage direction)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#151613;--ink:#1d1f1a;--ink2:#252820;--paper:#f7f5f0;--stone:#eae7df;
+  --champagne:#cdb68a;--champagne-hi:#efdfb6;--champagne-deep:#7d6640;
+  --on:#f4f3ee;--on2:#a5a49b;--muted:#5f5f57;--rule:rgba(205,182,138,.17);
+  --f-display:"Bodoni Moda",Didot,Georgia,serif;--f-body:"Hanken Grotesk",system-ui,sans-serif;--f-mono:"IBM Plex Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--void);color:var(--on);font-family:var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:
+  radial-gradient(880px 580px at 8% -12%, rgba(205,182,138,.22), transparent 66%),
+  radial-gradient(660px 480px at 94% 8%, rgba(125,102,64,.20), transparent 70%),
+  radial-gradient(940px 660px at 48% 118%, rgba(205,182,138,.12), transparent 70%)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;align-items:center;
+  padding:15px clamp(18px,4vw,54px);transition:background .5s,box-shadow .5s}
+.nav.solid{background:rgba(21,22,19,.9);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--rule)}
+.brand{font-family:var(--f-display);font-size:20px;letter-spacing:.03em;display:flex;align-items:baseline;gap:10px}
+.brand small{font-family:var(--f-mono);font-size:8.5px;letter-spacing:.3em;color:var(--champagne)}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;align-items:center}
+.nav li a{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--on2);transition:.3s}
+.nav li a:hover{color:var(--champagne-hi)}
+.nav-cta{padding:11px 22px;border-radius:100px;background:linear-gradient(100deg,var(--champagne-deep),var(--champagne-hi));
+  color:#1a1710!important;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  box-shadow:0 12px 30px -12px rgba(205,182,138,.85);transition:.4s cubic-bezier(.2,.7,.1,1)}
+.nav-cta:hover{transform:translateY(-2px)}
+@media(max-width:900px){.nav ul li:not(.keep){display:none}}
+
+/* hero */
+.hero{position:relative;min-height:88svh;display:grid;align-items:end;overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;animation:ken 36s ease-in-out infinite alternate}
+@keyframes ken{from{transform:scale(1.04)}to{transform:scale(1.13) translate(-1.3%,-.9%)}}
+@media(prefers-reduced-motion:reduce){.hero-bg img{animation:none}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,
+  rgba(14,15,13,.74) 0%,rgba(14,15,13,.30) 22%,rgba(14,15,13,.44) 48%,rgba(14,15,13,.84) 76%,rgba(14,15,13,.99) 100%)}
+.hero-inner{position:relative;z-index:2;width:100%;padding:0 clamp(18px,4vw,54px) clamp(34px,5vw,62px)}
+.eyebrow{display:inline-flex;align-items:center;gap:11px;padding:9px 18px 9px 15px;border-radius:100px;
+  background:rgba(14,15,13,.62);backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(205,182,138,.34);
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--champagne-hi);
+  margin-bottom:26px;box-shadow:0 10px 30px -14px rgba(0,0,0,.85)}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--champagne);
+  box-shadow:0 0 12px 2px rgba(205,182,138,.7)}
+h1{font-family:var(--f-display);font-weight:500;font-size:clamp(38px,5.9vw,82px);line-height:1;letter-spacing:-.025em;
+  margin:0;max-width:16ch;color:#faf9f5;text-shadow:0 3px 30px rgba(0,0,0,.6)}
+h1 em{font-style:italic;background:linear-gradient(100deg,var(--champagne-deep),var(--champagne-hi) 48%,var(--champagne));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 3px 22px rgba(0,0,0,.5))}
+.hero-foot{display:flex;justify-content:space-between;align-items:end;gap:36px;flex-wrap:wrap;margin-top:28px;
+  padding-top:24px;border-top:1px solid rgba(244,243,238,.24)}
+.hero-foot p{margin:0;max-width:50ch;color:rgba(244,243,238,.9);font-size:16.5px;line-height:1.66;text-shadow:0 1px 18px rgba(0,0,0,.7)}
+.cta{display:inline-flex;align-items:center;gap:12px;padding:17px 32px;border-radius:100px;
+  background:linear-gradient(100deg,var(--champagne-deep),var(--champagne-hi));color:#1a1710;font-weight:600;
+  font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;
+  box-shadow:0 20px 46px -16px rgba(205,182,138,.9);transition:.45s cubic-bezier(.2,.7,.1,1)}
+.cta:hover{transform:translateY(-3px)}
+.cta i{font-style:normal;transition:transform .4s}
+.cta:hover i{transform:translateX(5px)}
+
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding-inline:clamp(18px,4vw,54px)}
+
+/* ---------- the switcher ---------- */
+.switch-sec{padding-top:clamp(46px,6vw,86px)}
+.switch-head{text-align:center;margin-bottom:26px}
+.switch-head .kicker{font-family:var(--f-mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--champagne);display:block;margin-bottom:14px}
+.switch-head h2{font-family:var(--f-display);font-weight:500;font-size:clamp(24px,3vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0;color:#faf9f5}
+.switch-head h2 em{font-style:italic;color:var(--champagne-hi)}
+
+.switcher{display:flex;justify-content:center;gap:0;margin:0 auto 34px;padding:6px;border-radius:100px;
+  border:1px solid var(--rule);backdrop-filter:blur(14px);background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+  width:fit-content;max-width:100%;flex-wrap:wrap;position:relative}
+.switcher button{position:relative;z-index:2;appearance:none;border:0;background:transparent;cursor:pointer;
+  padding:13px 24px;border-radius:100px;font-family:var(--f-body);font-size:12.5px;letter-spacing:.05em;
+  color:var(--on2);transition:color .35s ease;white-space:nowrap;min-height:44px}
+.switcher button:hover{color:var(--on)}
+.switcher button[aria-selected="true"]{color:#1a1710;font-weight:600}
+.switcher .pill{position:absolute;z-index:1;top:6px;bottom:6px;border-radius:100px;
+  background:linear-gradient(100deg,var(--champagne-deep),var(--champagne-hi));
+  box-shadow:0 14px 34px -14px rgba(205,182,138,.9);
+  transition:left .45s cubic-bezier(.2,.7,.1,1),width .45s cubic-bezier(.2,.7,.1,1)}
+@media(max-width:700px){
+  .switcher{width:100%;border-radius:18px;flex-direction:column;padding:8px;gap:4px}
+  .switcher .pill{display:none}
+  .switcher button{width:100%;text-align:left;border-radius:12px}
+  .switcher button[aria-selected="true"]{background:linear-gradient(100deg,var(--champagne-deep),var(--champagne-hi))}
+}
+
+/* panels */
+.panels{position:relative}
+.panel{display:none;animation:panelIn .6s cubic-bezier(.2,.7,.1,1) both}
+.panel[data-active]{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,3.6vw,56px);align-items:center}
+@keyframes panelIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}}
+@media(max-width:900px){.panel[data-active]{grid-template-columns:1fr}}
+
+.panel-copy .tag{font-family:var(--f-mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--champagne);display:block;margin-bottom:16px}
+.panel-copy h3{font-family:var(--f-display);font-weight:500;font-size:clamp(25px,3vw,44px);line-height:1.06;letter-spacing:-.02em;margin:0;color:#faf9f5;max-width:22ch}
+.panel-copy h3 em{font-style:italic;color:var(--champagne-hi)}
+.panel-copy > p{color:var(--on2);font-size:16px;line-height:1.7;margin:18px 0 0;max-width:46ch}
+.panel-list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.panel-list li{position:relative;padding-left:26px;font-size:15px;line-height:1.55;color:#d9d8d1}
+.panel-list li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;
+  border:1px solid var(--champagne);transform:rotate(45deg)}
+.panel-cta{display:inline-flex;align-items:center;gap:11px;margin-top:30px;padding:15px 28px;border-radius:100px;
+  background:linear-gradient(100deg,var(--champagne-deep),var(--champagne-hi));color:#1a1710;font-weight:600;
+  font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;transition:.4s cubic-bezier(.2,.7,.1,1);
+  box-shadow:0 16px 38px -16px rgba(205,182,138,.8)}
+.panel-cta:hover{transform:translateY(-3px)}
+.panel-cta i{font-style:normal;transition:transform .4s}
+.panel-cta:hover i{transform:translateX(5px)}
+
+.panel-art{position:relative}
+.panel-art img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;
+  box-shadow:0 46px 88px -48px rgba(0,0,0,.98),0 0 0 1px var(--rule)}
+.panel-art .stat{position:absolute;left:-14px;bottom:26px;padding:18px 22px;border-radius:14px;
+  border:1px solid var(--rule);backdrop-filter:blur(16px);
+  background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.02));
+  box-shadow:0 30px 60px -34px rgba(0,0,0,.95)}
+.panel-art .stat b{font-family:var(--f-display);font-size:clamp(22px,2.2vw,32px);font-weight:500;display:block;line-height:1;
+  background:linear-gradient(100deg,var(--champagne),var(--champagne-hi));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.panel-art .stat span{display:block;margin-top:8px;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--on2)}
+@media(max-width:900px){.panel-art .stat{left:14px}}
+
+/* ---------- capability band: shown, not sold ---------- */
+.caps{margin-top:clamp(56px,7vw,110px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  background:linear-gradient(180deg,rgba(255,255,255,.028),transparent)}
+.caps .wrap{padding-block:clamp(38px,4.6vw,68px)}
+.caps .head{display:flex;justify-content:space-between;align-items:baseline;gap:22px;flex-wrap:wrap;margin-bottom:26px}
+.caps .kicker{font-family:var(--f-mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--champagne)}
+.caps h2{font-family:var(--f-display);font-weight:500;font-size:clamp(22px,2.5vw,34px);line-height:1.14;letter-spacing:-.02em;margin:0;color:#faf9f5;max-width:30ch}
+.caps h2 em{font-style:italic;color:var(--champagne-hi)}
+.caps p.note{color:var(--on2);font-size:14.5px;line-height:1.68;margin:0;max-width:52ch}
+.cap-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:6px}
+.cap{padding:18px 20px;border-radius:12px;border:1px solid var(--rule);
+  background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
+  font-size:14px;color:#dad9d2;transition:.45s cubic-bezier(.2,.7,.1,1)}
+.cap:hover{border-color:rgba(205,182,138,.45);transform:translateY(-3px)}
+.cap b{display:block;font-weight:500;margin-bottom:5px;color:#faf9f5}
+.cap span{font-size:12.5px;color:var(--on2);line-height:1.5;display:block}
+@media(max-width:900px){.cap-row{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.cap-row{grid-template-columns:1fr}}
+
+/* ---------- light relief band ---------- */
+.light{background:var(--stone);color:#1b1c19;margin-top:clamp(54px,7vw,104px);position:relative;z-index:1}
+.light .wrap{padding-block:clamp(46px,6vw,88px)}
+.light .kicker{color:var(--champagne-deep)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,58px);align-items:center;margin-top:22px}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+.split img{width:100%;border-radius:14px;aspect-ratio:4/3;object-fit:cover;box-shadow:0 38px 70px -44px rgba(27,28,25,.55)}
+.light h2{font-family:var(--f-display);font-weight:500;font-size:clamp(25px,3vw,44px);line-height:1.06;letter-spacing:-.02em;margin:0;color:#1b1c19}
+.light h2 em{font-style:italic;color:var(--champagne-deep)}
+.split p{color:var(--muted);font-size:16px;line-height:1.72;margin:16px 0 0;max-width:46ch}
+.btn-dark{display:inline-flex;align-items:center;gap:11px;align-self:flex-start;margin-top:26px;padding:15px 28px;
+  border-radius:100px;background:#1b1c19;color:var(--paper);font-size:11.5px;letter-spacing:.16em;
+  text-transform:uppercase;font-weight:600;transition:.4s cubic-bezier(.2,.7,.1,1)}
+.btn-dark:hover{transform:translateY(-2px);box-shadow:0 18px 36px -18px rgba(27,28,25,.65)}
+
+footer{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:32px clamp(18px,4vw,54px);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--rule);
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--on2)}
+footer b{color:var(--champagne);font-weight:500}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<nav class="nav" id="nav">
+  <div class="brand">M·A<small>CONSTRUCTION SERVICES</small></div>
+  <ul><li><a href="#">Work</a></li><li><a href="#segments">Who we serve</a></li><li><a href="#">Process</a></li>
+    <li class="keep"><a class="nav-cta" href="#">Book a free walk</a></li></ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg"><img src="https://mason908493.github.io/ma-construction-v2/photos/chisos-after-01.jpg" alt=""></div>
+  <div class="hero-inner">
+    <span class="eyebrow">Investor-specialised · Austin &amp; Central Texas</span>
+    <h1>Rehabs built on <em>investor time.</em></h1>
+    <div class="hero-foot">
+      <p>A free property walk before you buy, a line-by-line fixed-price estimate within 12 hours, and a full rehab finished in three to five weeks.</p>
+      <a class="cta" href="#">Book a free walk <i>→</i></a>
+    </div>
+  </div>
+</header>
+
+<section class="switch-sec wrap" id="segments">
+  <div class="switch-head">
+    <span class="kicker">Who we work with</span>
+    <h2>Three ways people hire us. <em>Pick yours.</em></h2>
+  </div>
+
+  <div class="switcher" role="tablist" aria-label="Choose the type of work you need">
+    <span class="pill" aria-hidden="true"></span>
+    <button role="tab" aria-selected="true" data-target="investors">I'm buying to flip or rent</button>
+    <button role="tab" aria-selected="false" data-target="builders">I'm a builder, GC or PM</button>
+    <button role="tab" aria-selected="false" data-target="property">I manage property</button>
+  </div>
+
+  <div class="panels">
+
+    <div class="panel" data-panel="investors" data-active>
+      <div class="panel-copy">
+        <span class="tag">For investors &amp; funds</span>
+        <h3>A real rehab number, <em>within 12 hours of the walk.</em></h3>
+        <p>You are on a clock the moment you go under contract. We walk the house before you buy it and hand you a line-by-line, fixed-price estimate — so you make your offer with the real number, not a guess.</p>
+        <ul class="panel-list">
+          <li>Free property walks — send as many addresses as you like</li>
+          <li>Fixed-price bid with exact square footages, no change-order surprises</li>
+          <li>Three to five weeks start to keys, with draw schedules that work with hard money</li>
+        </ul>
+        <a class="panel-cta" href="#">Submit a property <i>→</i></a>
+      </div>
+      <div class="panel-art">
+        <img src="https://mason908493.github.io/ma-construction-v2/photos/trianon-after-01.jpg" alt="">
+        <div class="stat"><b>12 hrs</b><span>Estimate after the walk</span></div>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="builders">
+      <div class="panel-copy">
+        <span class="tag">For builders, GCs &amp; project managers</span>
+        <h3>Crews that show up <em>and finish your scope.</em></h3>
+        <p>When your schedule tightens or a trade falls through, we take the scope and run it. Same standards we hold on our own houses, on your timeline and your paperwork.</p>
+        <ul class="panel-list">
+          <li>Specialty trade and subcontract work — interiors, exteriors and site</li>
+          <li>Overflow capacity when your own crews are stretched</li>
+          <li>One company accountable for the whole scope, with photos as we go</li>
+        </ul>
+        <a class="panel-cta" href="#">Send us a scope <i>→</i></a>
+      </div>
+      <div class="panel-art">
+        <img src="https://mason908493.github.io/ma-construction-v2/photos/chaco-after-04.jpg" alt="">
+        <div class="stat"><b>Licensed</b><span>&amp; insured · permits pulled</span></div>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="property">
+      <div class="panel-copy">
+        <span class="tag">For property managers</span>
+        <h3>Turn a unit <em>without chasing a contractor.</em></h3>
+        <p>A vacant unit costs you every day it sits. We handle turnovers, repairs and exterior upkeep across a portfolio, on repeat — not as a one-off favour.</p>
+        <ul class="panel-list">
+          <li>Turnovers and make-ready packages, scheduled around your leases</li>
+          <li>Recurring repairs and exterior upkeep across every property</li>
+          <li>The same crews and the same standard on unit 1 and unit 40</li>
+        </ul>
+        <a class="panel-cta" href="#">Talk about a portfolio <i>→</i></a>
+      </div>
+      <div class="panel-art">
+        <img src="https://mason908493.github.io/ma-construction-v2/photos/chisos-after-02.jpg" alt="">
+        <div class="stat"><b>Repeat</b><span>work, not one-offs</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="caps">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kicker">Also on the truck</span>
+        <h2 style="margin-top:12px">Everything around the remodel, <em>under one company.</em></h2>
+      </div>
+      <p class="note">We run commercial and site work for other builders as well as on our own jobs. It is not what we lead with — it is what our clients ask for once they know we have the crews.</p>
+    </div>
+    <div class="cap-row">
+      <div class="cap"><b>Stucco &amp; plaster</b><span>Repair, patch and full application</span></div>
+      <div class="cap"><b>Paving &amp; asphalt</b><span>Driveways, aprons, resealing, flatwork</span></div>
+      <div class="cap"><b>Irrigation &amp; drainage</b><span>Systems, grading, water management</span></div>
+      <div class="cap"><b>Site work</b><span>Demo, haul-off, clearing, prep</span></div>
+      <div class="cap"><b>Landscaping</b><span>Clean-up, sod, plantings, hardscape</span></div>
+      <div class="cap"><b>Commercial exteriors</b><span>Retail and light commercial envelopes</span></div>
+      <div class="cap"><b>Make-ready turns</b><span>Fast turnover packaging</span></div>
+      <div class="cap"><b>Project management</b><span>We coordinate subs and run the schedule</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap">
+    <span class="kicker" style="font-family:var(--f-mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase">Homeowners</span>
+    <div class="split">
+      <img src="https://mason908493.github.io/ma-construction-v2/photos/bancroft-woods-before-01.jpg" alt="">
+      <div>
+        <h2>A limited number of remodels <em>each quarter.</em></h2>
+        <p>Most of our work is for people who do this for a living. We still take on a small number of homeowner projects, usually by referral — whole house or one room, done properly.</p>
+        <a class="btn-dark" href="#">Start a conversation →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span><b>M.A. Construction Services</b> · Cedar Park, TX</span>
+  <span>(512) 763-2391</span>
+</footer>
+
+<script>
+addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('solid', scrollY > innerHeight * 0.6);
+}, {passive:true});
+
+(function () {
+  const sw    = document.querySelector('.switcher');
+  const pill  = sw.querySelector('.pill');
+  const btns  = [...sw.querySelectorAll('button')];
+  const panels= [...document.querySelectorAll('.panel')];
+
+  function movePill(btn) {
+    if (!pill || getComputedStyle(pill).display === 'none') return;
+    pill.style.left  = btn.offsetLeft + 'px';
+    pill.style.width = btn.offsetWidth + 'px';
+  }
+
+  function select(btn) {
+    btns.forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+    panels.forEach(p => {
+      const on = p.dataset.panel === btn.dataset.target;
+      if (on) { p.setAttribute('data-active', ''); }
+      else { p.removeAttribute('data-active'); }
+    });
+    movePill(btn);
+  }
+
+  btns.forEach(b => b.addEventListener('click', () => select(b)));
+  btns.forEach((b, i) => b.addEventListener('keydown', (e) => {
+    const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!dir) return;
+    e.preventDefault();
+    const next = btns[(i + dir + btns.length) % btns.length];
+    next.focus(); select(next);
+  }));
+
+  // place the pill after fonts settle, and keep it aligned on resize
+  function reset() { const active = btns.find(b => b.getAttribute('aria-selected') === 'true') || btns[0]; movePill(active); }
+  addEventListener('resize', reset);
+  addEventListener('load', reset);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reset);
+  setTimeout(reset, 60);
+})();
+</script>
+</body>
+</html>
